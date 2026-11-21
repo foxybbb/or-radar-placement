@@ -1,0 +1,8 @@
+# Repository holds only Python code and calculation results
+01_H1_submit/
+02_literature/
+04_slides/
+/README.md
+.DS_Store
+__pycache__/
+*.pyc
