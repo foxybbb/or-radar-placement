@@ -1,0 +1,5 @@
+variant,poses,min_poses_seeing_a_dir,cost_eps0,status,time_s
+"FoV +/-30, 3 yaws",168,12,10.0,0,0.3
+"FoV +/-20, 3 yaws",168,5,17.0,0,0.1
+"FoV +/-20, 5 yaws",280,18,14.0,0,1.3
+"FoV +/-20, 7 yaws",392,21,13.0,0,1.8

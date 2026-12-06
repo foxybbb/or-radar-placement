@@ -31,6 +31,8 @@ variable per pair and direction and is kept for comparison.
 With 7 modules and η = 0.44 m, the predicted resolution ahead (from the baseline proxy, not yet validated) is about 0.6° (phase-coherent, κ = λ) to 3.5°
 (κ = ΔR), against about 57° for a single module. Solver: HiGHS via `scipy.optimize.milp`.
 
+Sensitivity: the result "7 modules" holds for 72 directions (5° grid) on the 1.5 m ring. On a 1° grid the exact front is 8 : 0.32 m, 9 : 0.42 m, 11 : 0.44 m; with a field of view of ±35° the minimum is 9 modules, with ±20° 13 to 17. The ±45° field of view is an assumption.
+
 ## Repository layout
 
 | Path | Content |
@@ -39,6 +41,8 @@ With 7 modules and η = 0.44 m, the predicted resolution ahead (from the baselin
 | `03_prototype/scaling_proto.csv` | Problem size and solve time, F1 vs F2 (84 / 168 / 280 poses) |
 | `03_prototype/front_variants*.csv` | Pareto fronts for design variants (grid, field of view, body size, sector) |
 | `03_prototype/physics_scales.csv` | λ/B, ΔR/B, far-field distance, grating lobes |
+| `03_prototype/verify_placement.py` | Independent checks: exact body occlusion, exact front (distinct ε levels + lexicographic step), dense coverage check |
+| `03_prototype/verify_*.csv` | Exact fronts for 12 variants (incl. 2° / 1° direction grids, rings 0.75 / 5 m), field-of-view sweep, coverage of a 7-module layout off the design ring |
 | `03_prototype/fig_proto_front.png` | Cheapest covering layout and cost–η fronts |
 | `04_diagrams/diagrams.py` | Script that draws the explanatory diagrams |
 | `04_diagrams/*.png` | Diagrams: module, virtual aperture, robot geometry, model sets, objective plane with ε level |
