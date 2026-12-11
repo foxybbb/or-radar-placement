@@ -264,11 +264,20 @@ def geometry_bw():
     # a pair (p, q), its baseline and the line of sight to a critical point s_d
     p, q = np.array([0.4, 0.15]), np.array([0.1, 0.3])
     sd = R * np.array([np.cos(np.radians(30)), np.sin(np.radians(30))])
-    ax.plot(*zip(p, q), color="black", lw=3, zorder=7)
-    ax.plot(*zip((p + q) / 2, sd), color="black", lw=1.1, ls=(0, (6, 3)), zorder=7)
+    ax.plot(*zip(p, q), color="black", lw=1.6, zorder=7)
+    m = (p + q) / 2
+    ax.plot(*zip(m, sd), color="black", lw=1.1, ls=(0, (6, 3)), zorder=7)
+    # effective baseline: the part of q-p perpendicular to the line of sight m -> s_d
+    u = (sd - m) / np.linalg.norm(sd - m); nrm = np.array([-u[1], u[0]])
+    c = m + 0.38 * u
+    pp, qq = c + np.dot(p - m, nrm) * nrm, c + np.dot(q - m, nrm) * nrm
+    for a_, b_ in ((p, pp), (q, qq)):
+        ax.plot(*zip(a_, b_), color="black", lw=0.9, ls=(0, (2, 2)), zorder=7)
+    ax.plot(*zip(pp, qq), color="black", lw=4, zorder=8, solid_capstyle="butt")
     ax.add_patch(Circle(sd, 0.035, fc="black", ec="black", zorder=8))
     ax.text(sd[0] + 0.08, sd[1] + 0.06, r"$s_d$", fontsize=24, color="black")
-    ax.text(0.22, 0.42, r"$B_{pqd}$", fontsize=22, color="black", ha="center", bbox=dict(fc="white", ec="none", pad=1))
+    lab = c + 0.2 * nrm + 0.06 * u
+    ax.text(lab[0], lab[1], r"$B_{pqd}$", fontsize=22, color="black", ha="center", va="center", zorder=9, bbox=dict(fc="white", ec="none", pad=1))
     ax.text(p[0] + 0.06, p[1] - 0.03, r"$p$", fontsize=22, color="black", zorder=8)
     ax.text(q[0] - 0.03, q[1] - 0.13, r"$q$", fontsize=22, color="black", zorder=8, bbox=dict(fc="white", ec="none", pad=1))
     # legend (left margin, outside the ring)
@@ -285,6 +294,9 @@ def geometry_bw():
     yy = ly - len(items) * 0.22
     ax.plot([lx - 0.02, lx + 0.12], [yy, yy], color="black", lw=1.0, ls=(0, (12, 3, 2, 3)))
     ax.text(lx + 0.17, yy, "critical sector C (travel ±45°)", fontsize=22, color="black", va="center")
+    yy -= 0.22
+    ax.plot([lx - 0.02, lx + 0.12], [yy, yy], color="black", lw=4, solid_capstyle="butt")
+    ax.text(lx + 0.17, yy, r"$B_{pqd}$: part of $qp$ $\perp$ ray to $s_d$", fontsize=22, color="black", va="center")
     save(fig, "geometry_bw")
 
 
@@ -373,7 +385,8 @@ def eps_plane():
     ax.annotate("cheapest layout\nwith η ≥ ε", (k0, e0), (k0 - 2.3, e0 + 0.22), fontsize=15, color=K,
                 arrowprops=dict(arrowstyle="-|>", color=K, lw=1.0), ha="center")
     ax.text(10.6, 0.40, "Pareto front", fontsize=16, color=K, ha="center")
-    ax.text(6.0, 0.215, "layouts", fontsize=14, color="#7A7A7A", ha="center")
+    ax.text(6.0, 0.30, "grey dots: layouts", fontsize=14, color="#7A7A7A", ha="center")
+    ax.text(12.6, 0.66, "illustrative data, not computed", fontsize=13, color="#7A7A7A", ha="right", style="italic")
     ax.set_xlim(4.4, 12.6); ax.set_ylim(0, 0.68)
     ax.set_xlabel(r"cost $f_1$ (number of modules)", fontsize=16)
     ax.set_ylabel(r"guaranteed baseline $\eta$, m", fontsize=16)
