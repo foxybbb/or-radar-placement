@@ -5,8 +5,8 @@
 Candidate mounting poses `p = (j, psi)` (point on the body outline × yaw) are binary variables `x_p`.
 Two installed modules form a virtual aperture; its effective baseline `B_pqd` towards a point `s_d` sets the
 resolution `Δθ ≈ κ / B`. The problem is bi-objective: minimise cost `Σ c_p x_p` and maximise the guaranteed
-baseline `η` over the critical sector ahead. It is a covering location problem (MCLP) with a cost-bottleneck
-objective, solved exactly by the ε-constraint method: for each level ε the cheapest layout with `η ≥ ε` is a
+baseline `η` over the critical sector ahead. It is a location set covering problem (LSCP) with a cost-bottleneck
+objective, solved exactly by the ε-constraint method: for each level ε the cheapest layout with `η ≥ ε` (followed by a lexicographic step that maximises η at that cost) is a
 0-1 covering MILP (formulation **F2**, pair variables `y_pq`). The textbook formulation **F1** uses one
 variable per pair and direction and is kept for comparison.
 
@@ -15,20 +15,20 @@ variable per pair and direction and is kept for comparison.
 | Instance | Modules | η, m |
 |---|---|---|
 | Base, 168 poses (5 cm grid, 3 yaws) | 7 | 0.44 |
-| 84 poses (10 cm grid) | 7 | 0.27 |
+| 84 poses (10 cm grid) | 8 | 0.27 |
 | 280 poses (5 yaws) | 6 | 0.48 |
 | Critical sector ±20° | 6 | 0.44 |
 | Triple coverage in the sector | 9 | 0.44 |
 | Field of view ±35° | 9, 10, 11 | 0.31, 0.35, 0.37 |
 | Body 1.2 × 0.8 m | 7, 9 | 0.42, 0.59 |
 
-| Poses | F1 variables `s_pqd` | F1: one point | F2: whole front |
+| Poses | F1 variables `s_pqd`, d in C | F1: one point | F2: whole front |
 |---|---|---|---|
-| 84 | 9,778 | 5.2 s | 2.3 s |
-| 168 | 40,884 | 113.5 s | 5.3 s |
-| 280 | 114,400 | 34.1 s | 21.8 s |
+| 84 | 1,592 | 5.2 s | 2.3 s |
+| 168 | 7,753 | 113.5 s | 5.3 s |
+| 280 | 23,938 | 34.1 s | 21.8 s |
 
-With 7 modules and η = 0.44 m, the resolution ahead is about 0.6° (phase-coherent, κ = λ) to 3.5°
+With 7 modules and η = 0.44 m, the predicted resolution ahead (from the baseline proxy, not yet validated) is about 0.6° (phase-coherent, κ = λ) to 3.5°
 (κ = ΔR), against about 57° for a single module. Solver: HiGHS via `scipy.optimize.milp`.
 
 ## Repository layout
